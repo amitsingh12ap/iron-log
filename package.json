@@ -1,0 +1,25 @@
+{
+  "name": "iron-log",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI-powered workout tracker — Web + Mobile monorepo",
+  "scripts": {
+    "web": "cd apps/web && pnpm dev",
+    "mobile": "cd apps/mobile && pnpm start",
+    "build:web": "cd apps/web && pnpm build",
+    "build:mobile:ios": "cd apps/mobile && eas build --platform ios --profile production",
+    "build:mobile:android": "cd apps/mobile && eas build --platform android --profile production",
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset",
+    "deploy:web": "cd apps/web && vercel --prod",
+    "typecheck": "cd apps/web && pnpm typecheck"
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/mobile"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
